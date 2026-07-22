@@ -75,7 +75,11 @@
   \vbox to 0pt {
     \vspace*{2em}
     \begin{center}
-      \inserttitlegraphic%
+      \ifx\inserttitlegraphic\@empty
+        \includegraphics[width=0.6\textwidth]{logo_title.png}%
+      \else
+        \inserttitlegraphic%
+      \fi
     \end{center}
   }%
   \nointerlineskip%
