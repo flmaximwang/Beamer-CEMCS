@@ -80,7 +80,9 @@
       Scale = MatchLowercase
     ]%
   }{%
-    % No JetBrains Mono — keep default TeX monospace
+    \PackageWarning{beamerthemeCEMCS}{%
+      JetBrains Mono not found. Install with: brew install font-jetbrains-mono%
+    }
   }
   % Ensure heading elements stay in sans-serif (Source Han Sans SC)
   \setbeamerfont{title}{family=\sffamily}%
