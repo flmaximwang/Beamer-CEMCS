@@ -48,8 +48,8 @@
   }
 }
 \setbeamertemplate{title page}{
+  \usebeamertemplate*{title graphic}%
   \begin{minipage}[b][\paperheight]{\textwidth}
-    \ifx\inserttitlegraphic\@empty\else\usebeamertemplate*{title graphic}\fi
     \vfill%
     \ifx\inserttitle\@empty\else\usebeamertemplate*{title}\fi
     \ifx\insertsubtitle\@empty\else\usebeamertemplate*{subtitle}\fi
@@ -72,17 +72,15 @@
   \usebeamertemplate{title page}
 }
 \setbeamertemplate{title graphic}{
-  \vbox to 0pt {
-    \vspace*{2em}
-    \begin{center}
-      \ifx\inserttitlegraphic\@empty
-        \includegraphics[width=0.6\textwidth]{logo_title.png}%
-      \else
-        \inserttitlegraphic%
-      \fi
-    \end{center}
-  }%
-  \nointerlineskip%
+  \vspace*{2em}
+  \begin{center}
+    \ifx\inserttitlegraphic\@empty
+      \includegraphics[width=0.6\paperwidth]{logo_title.png}%
+    \else
+      \inserttitlegraphic%
+    \fi
+  \end{center}
+  \par\vspace{0.5em}%
 }
 \setbeamertemplate{title}{
   \raggedright%
