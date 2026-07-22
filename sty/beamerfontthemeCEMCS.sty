@@ -49,48 +49,51 @@
       #3%
     \fi%
   }
-  \iffontsavailable{Fira Sans Light,%
-                    Fira Sans Light Italic,%
-                    Fira Sans,%
-                    Fira Sans Italic}%
-  {%
-    \setsansfont[ItalicFont={Fira Sans Light Italic},%
-                 BoldFont={Fira Sans},%
-                 BoldItalicFont={Fira Sans Italic}]%
-                {Fira Sans Light}%
+  \IfFontExistsTF{Source Han Sans SC}{%
+    \setsansfont{Source Han Sans SC}[
+      UprightFont = *-Regular,
+      BoldFont = *-Bold,
+      Scale = MatchLowercase
+    ]%
   }{%
-    \iffontsavailable{Fira Sans Light OT,%
-                      Fira Sans Light Italic OT,%
-                      Fira Sans OT,%
-                      Fira Sans Italic OT}%
-    {%
-      \setsansfont[ItalicFont={Fira Sans Light Italic OT},%
-                   BoldFont={Fira Sans OT},%
-                   BoldItalicFont={Fira Sans Italic OT}]%
-                  {Fira Sans Light OT}%
-    }{%
-      \PackageWarning{beamerthemeCEMCS}{%
-        Could not find Fira Sans fonts%
-      }
+    \PackageWarning{beamerthemeCEMCS}{%
+      Could not find Source Han Sans SC.\MessageBreak
+      Install: brew install font-source-han-sans%
     }
   }
-  \iffontsavailable{Fira Mono, Fira Mono Bold}{%
-    \setmonofont[BoldFont={Fira Mono Medium}]{Fira Mono}%
+  \IfFontExistsTF{LXGW WenKai}{%
+    \setmainfont{LXGW WenKai}[
+      UprightFont = *-Regular,
+      BoldFont = *-Medium,
+      Scale = MatchLowercase
+    ]%
+    % Beamer defaults to \sfdefault, switch body to serif (LXGW WenKai)
+    \renewcommand{\familydefault}{\rmdefault}%
   }{%
-    \iffontsavailable{Fira Mono OT, Fira Mono Bold OT}{%
-      \setmonofont[BoldFont={Fira Mono Medium OT}]{Fira Mono OT}%
-    }{%
-      \PackageWarning{beamerthemeCEMCS}{%
-        Could not find Fira Mono fonts%
-      }
+    \PackageWarning{beamerthemeCEMCS}{%
+      Could not find LXGW WenKai.\MessageBreak
+      Install: brew install font-lxgw-wenkai%
     }
   }
+  \IfFontExistsTF{JetBrains Mono}{%
+    \setmonofont{JetBrains Mono}[
+      Scale = MatchLowercase
+    ]%
+  }{%
+    % No JetBrains Mono — keep default TeX monospace
+  }
+  % Ensure heading elements stay in sans-serif (Source Han Sans SC)
+  \setbeamerfont{title}{family=\sffamily}%
+  \setbeamerfont{subtitle}{family=\sffamily}%
+  \setbeamerfont{frametitle}{family=\sffamily}%
+  \setbeamerfont{section title}{family=\sffamily}%
+  \setbeamerfont{framesubtitle}{family=\sffamily}%
   \AtBeginEnvironment{tabular}{%
     \addfontfeature{Numbers={Monospaced}}%
   }
 }{%
   \PackageWarning{beamerthemeCEMCS}{%
-    You need to compile with XeLaTeX or LuaLaTeX to use the Fira fonts%
+    You need to compile with XeLaTeX or LuaLaTeX to use the CEMCS fonts%
   }
 }
 \setbeamerfont{title}{size=\Large,%
@@ -231,7 +234,7 @@
   titleformatsection/.code=\pgfkeysalso{titleformat section=#1},
   titleformatframe/.code=\pgfkeysalso{titleformat frame=#1},
 }
-\newcommand{\CEMCS@font@setdefaults}{
+\newcommand{\CEMCS@font@setdefaults}{%
   \pgfkeys{/CEMCS/font/.cd,
     titleformat title=regular,
     titleformat subtitle=regular,
@@ -290,22 +293,6 @@
 \if@tempswa\else
   \PackageError{beamerfontthemeCEMCS}{Patching section title failed}\@ehc
 \fi
-\patchcmd{\beamer@@frametitle}
-  {{%
-      \gdef\insertframetitle{{#2\ifnum\beamer@autobreakcount>0\relax{}\space%
-      \usebeamertemplate*{frametitle continuation}\fi}}%
-    \gdef\beamer@frametitle{#2}%
-    \gdef\beamer@shortframetitle{#1}%
-    }}
-  {{%
-      \gdef\insertframetitle{{\CEMCS@frametitleformat{#2}\ifnum%
-      \beamer@autobreakcount>0\relax{}\space%
-      \usebeamertemplate*{frametitle continuation}\fi}}%
-    \gdef\beamer@frametitle{#2}%
-    \gdef\beamer@shortframetitle{#1}%
-    }}
-  {}
-  {\PackageError{beamerfontthemeCEMCS}{Patching frame title failed}\@ehc}
 \CEMCS@font@setdefaults
 \ProcessPgfPackageOptions{/CEMCS/font}
 \endinput
