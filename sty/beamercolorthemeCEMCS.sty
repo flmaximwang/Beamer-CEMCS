@@ -37,28 +37,27 @@
     block=transparent,
   }
 }
-\definecolor{mDarkBrown}{HTML}{604c38}
-\definecolor{mDarkTeal}{HTML}{23373b}
-\definecolor{mLightBrown}{HTML}{EB811B}
-\definecolor{mLightGreen}{HTML}{14B03D}
+\definecolor{CEMCSDarkBlue}{HTML}{1A365D}   % 主色
+\definecolor{CEMCSLightBlue}{HTML}{2B6CB0}  % 强调色
+\definecolor{CEMCSRed}{HTML}{E53E3E}        % 警示色
 \newcommand{\CEMCS@colors@dark}{
   \setbeamercolor{normal text}{%
     fg=black!2,
-    bg=mDarkTeal
+    bg=CEMCSDarkBlue
   }
   \usebeamercolor[fg]{normal text}
 }
 \newcommand{\CEMCS@colors@light}{
   \setbeamercolor{normal text}{%
-    fg=mDarkTeal,
+    fg=CEMCSDarkBlue,
     bg=black!2
   }
 }
 \setbeamercolor{alerted text}{%
-  fg=mLightBrown
+  fg=CEMCSRed
 }
 \setbeamercolor{example text}{%
-  fg=mLightGreen
+  fg=CEMCSLightBlue
 }
 \setbeamercolor{titlelike}{use=normal text, parent=normal text}
 \setbeamercolor{author}{use=normal text, parent=normal text}
