@@ -70,20 +70,6 @@ xelatex -output-directory=demo -interaction=nonstopmode demo/demo.tex    # 16:9
 xelatex -output-directory=demo -interaction=nonstopmode demo/demo-43.tex # 4:3
 ```
 
-## Document Size
-
-Both templates match the physical size of a 16-inch screen (354 mm wide), so **1 pt in the PDF = 1 pt on your display** at 100% zoom. This lets you preview font sizes at their actual presentation scale in Preview / PDF viewers.
-
-| Template | Dimensions (mm) | Dimensions (pt) | Aspect ratio |
-|---|---|---|---|
-| `demo/demo.tex` | 354 × 199 | 1003 × 564 | 16:9 |
-| `demo/demo-43.tex` | 354 × 266 | 1003 × 754 | 4:3 |
-
-To use a different screen size, adjust `\geometry{…}` in your preamble, e.g.:
-```latex
-\geometry{paperwidth=320mm, paperheight=180mm}  % 14.5-inch 16:9 laptop
-```
-
 ## File Structure
 
 ```
