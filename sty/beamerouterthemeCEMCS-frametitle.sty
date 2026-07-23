@@ -1,0 +1,86 @@
+%%
+%% This is file `beamerouterthemeCEMCS-frametitle.sty',
+%% --- frametitle templates: logo, standout, continuation ---
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemeCEMCS-frametitle}[2025/07/23 CEMCS frametitle templates]
+
+\RequirePackage{tikz}
+
+% --- frametitle dimensions ---
+\newlength{\CEMCS@frametitle@logo@toppadding}
+\setlength{\CEMCS@frametitle@logo@toppadding}{3ex}
+\newlength{\CEMCS@frametitle@logo@bottompadding}
+\setlength{\CEMCS@frametitle@logo@bottompadding}{0.4ex}
+\newlength{\CEMCS@frametitle@logo@logowidth}
+\setlength{\CEMCS@frametitle@logo@logowidth}{30pt}
+\newlength{\CEMCS@frametitle@logo@logoshift}
+\setlength{\CEMCS@frametitle@logo@logoshift}{5pt}
+\newlength{\CEMCS@frametitle@logo@leftpadding}
+\setlength{\CEMCS@frametitle@logo@leftpadding}{1.5em}
+\newlength{\CEMCS@frametitle@logo@rightpadding}
+\setlength{\CEMCS@frametitle@logo@rightpadding}{\dimexpr\CEMCS@frametitle@logo@logowidth+\CEMCS@frametitle@logo@logoshift*2\relax}
+\newlength{\CEMCS@frametitle@logo@boxwidth}
+\setlength{\CEMCS@frametitle@logo@boxwidth}{\dimexpr\paperwidth-\CEMCS@frametitle@logo@leftpadding-\CEMCS@frametitle@logo@rightpadding\relax}
+
+% --- frametitle strut helpers ---
+\newcommand{\CEMCS@frametitlestrut@start}{%
+  \rule{0pt}{\dimexpr\CEMCS@frametitle@logo@toppadding+\ht\@tempboxa\relax}%
+}
+\newcommand{\CEMCS@frametitlestrut@end}{%
+  \rule[-\dimexpr\CEMCS@frametitle@logo@bottompadding+\dp\@tempboxa\relax]%
+    {0pt}{\dimexpr\CEMCS@frametitle@logo@bottompadding+\dp\@tempboxa\relax}%
+}
+
+% --- frametitle: logo (default, with logo in corner) ---
+\defbeamertemplate{frametitle}{logo}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[%
+      wd=\paperwidth,%
+      sep=0pt,%
+      leftskip=\CEMCS@frametitle@logo@leftpadding,%
+      rightskip=\CEMCS@frametitle@logo@rightpadding,%
+    ]{frametitle}%
+  \sbox{\@tempboxa}{%
+    \ifcsdef{CEMCS@frametitleformat}{\CEMCS@frametitleformat Xy}{Xy}%
+  }%
+  \CEMCS@frametitlestrut@start%
+  \insertframetitle%
+  \nolinebreak%
+  \CEMCS@frametitlestrut@end%
+  \par%
+  \nointerlineskip%
+  \begin{tikzpicture}
+    \fill[fg] (0,0) rectangle (\CEMCS@frametitle@logo@boxwidth, 1pt);
+  \end{tikzpicture}\par%
+  \end{beamercolorbox}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, inner sep=0pt, xshift=-\CEMCS@frametitle@logo@logoshift, yshift=-\CEMCS@frametitle@logo@logoshift]
+    at (current page.north east) {
+      \includegraphics[width=\CEMCS@frametitle@logo@logowidth]{logo.png}
+    };
+  \end{tikzpicture}%
+}
+
+% --- frametitle: standout (for plain/standout frames, logo at top-left) ---
+\defbeamertemplate{frametitle}{standout}{%
+  \nointerlineskip
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[white] (current page.north west) rectangle
+      ([yshift=-1.5cm]current page.north east);
+    \node[anchor=north west, xshift=5pt, yshift=-5pt] at (current page.north west) {
+      \includegraphics[width=0.35\paperwidth]{logo_title.png}
+    };
+  \end{tikzpicture}%
+}
+
+% --- frametitle continuation (for allowframebreaks) ---
+\setbeamertemplate{frametitle continuation}{%
+  \usebeamerfont{frametitle}
+  \romannumeral \insertcontinuationcount
+}
+
+\endinput
+%%
+%% End of file `beamerouterthemeCEMCS-frametitle.sty'.
+%%
