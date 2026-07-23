@@ -1,4 +1,14 @@
-demo/
+# build artifacts
+*.pdf
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+
+# other
 .hermes/
 AGENTS.md
 .DS_Store

@@ -3,15 +3,15 @@ export TEXINPUTS
 
 .PHONY: all clean
 
-all: demo/demo.pdf demo/demo-43.pdf
+all: demo_16-9.pdf demo_4-3.pdf
 
-demo/demo.pdf: sty/beamerthemeCEMCS.sty demo/demo.tex
-	xelatex -output-directory=demo -interaction=nonstopmode demo/demo.tex
-	xelatex -output-directory=demo -interaction=nonstopmode demo/demo.tex
+demo_16-9.pdf: sty/beamerthemeCEMCS.sty demo_16-9.tex
+	xelatex -interaction=nonstopmode demo_16-9.tex
+	xelatex -interaction=nonstopmode demo_16-9.tex
 
-demo/demo-43.pdf: sty/beamerthemeCEMCS.sty demo/demo-43.tex
-	xelatex -output-directory=demo -interaction=nonstopmode demo/demo-43.tex
-	xelatex -output-directory=demo -interaction=nonstopmode demo/demo-43.tex
+demo_4-3.pdf: sty/beamerthemeCEMCS.sty demo_4-3.tex
+	xelatex -interaction=nonstopmode demo_4-3.tex
+	xelatex -interaction=nonstopmode demo_4-3.tex
 
 clean:
-	rm -f demo/*.aux demo/*.log demo/*.nav demo/*.out demo/*.snm demo/*.toc demo/*.vrb demo/*.pdf
+	rm -f *.aux *.log *.nav *.out *.snm *.toc *.vrb *.pdf
