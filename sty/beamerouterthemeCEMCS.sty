@@ -33,7 +33,7 @@
     .is choice,
     none/.code={%
       \setbeamertemplate{headline}[plain]
-      \setbeamertemplate{frametitle}[plain]
+      \setbeamertemplate{frametitle}[logo]
       \setbeamertemplate{footline}[plain]
     },
     head/.code={\pgfkeys{/CEMCS/outer/progressbar=none}
@@ -71,40 +71,58 @@
   \begin{beamercolorbox}[wd=\textwidth, sep=3ex]{footline}%
     \usebeamerfont{page number in head/foot}%
     \usebeamertemplate*{frame footer}%
-    \includegraphics[height=1.5ex]{logo.png}\hspace{1em}%
     \hfill%
     \usebeamertemplate*{frame numbering}%
   \end{beamercolorbox}%
 }
-\newlength{\CEMCS@frametitle@padding}
-\setlength{\CEMCS@frametitle@padding}{2.2ex}
-\newcommand{\CEMCS@frametitlestrut@start}{
-  \rule{0pt}{\CEMCS@frametitle@padding +%
-    \totalheightof{%
-      \ifcsdef{CEMCS@frametitleformat}{\CEMCS@frametitleformat X}{X}%
-    }%
+\newlength{\CEMCS@frametitle@verticalpadding}
+\setlength{\CEMCS@frametitle@verticalpadding}{2.2ex}
+\newlength{\CEMCS@frametitle@logo@logowidth}
+\setlength{\CEMCS@frametitle@logo@logowidth}{30pt}
+\newlength{\CEMCS@frametitle@logo@logoshift}
+\setlength{\CEMCS@frametitle@logo@logoshift}{5pt}
+\newlength{\CEMCS@frametitle@logo@leftpadding}
+\setlength{\CEMCS@frametitle@logo@leftpadding}{2em}
+\newlength{\CEMCS@frametitle@logo@rightpadding}
+\setlength{\CEMCS@frametitle@logo@rightpadding}{\dimexpr\CEMCS@frametitle@logo@logowidth+\CEMCS@frametitle@logo@logoshift*2\relax}
+\newlength{\CEMCS@frametitle@logo@boxwidth}
+\setlength{\CEMCS@frametitle@logo@boxwidth}{\dimexpr\paperwidth-\CEMCS@frametitle@logo@leftpadding-\CEMCS@frametitle@logo@rightpadding\relax}
+\typeout{CEMCS debug: boxwidth = \the\CEMCS@frametitle@logo@boxwidth, rightpadding = \the\CEMCS@frametitle@logo@rightpadding}
+\setbeamercolor{debugbg}{bg=gray!20, fg=black}
+
+\newcommand{\CEMCS@frametitlestrut@start}{%
+  \sbox{\@tempboxa}{%
+    \ifcsdef{CEMCS@frametitleformat}{\CEMCS@frametitleformat X}{X}%
   }%
+  \rule{0pt}{\dimexpr\CEMCS@frametitle@verticalpadding+\ht\@tempboxa+\dp\@tempboxa\relax}%
 }
 \newcommand{\CEMCS@frametitlestrut@end}{
-  \rule[-\CEMCS@frametitle@padding]{0pt}{\CEMCS@frametitle@padding}
+  \rule[-\CEMCS@frametitle@verticalpadding]{0pt}{\CEMCS@frametitle@verticalpadding}
 }
-\defbeamertemplate{frametitle}{plain}{%
+\defbeamertemplate{frametitle}{logo}{%
   \nointerlineskip%
   \begin{beamercolorbox}[%
       wd=\paperwidth,%
       sep=0pt,%
-      leftskip=\CEMCS@frametitle@padding,%
-      rightskip=\CEMCS@frametitle@padding,%
-    ]{frametitle}%
+      leftskip=\CEMCS@frametitle@logo@leftpadding,%
+      rightskip=\CEMCS@frametitle@logo@rightpadding,%
+    ]{debugbg}%
   \vskip1ex%
-  \begin{tikzpicture}
-    \fill[fg] (0,0) rectangle (\textwidth, 1pt);
-  \end{tikzpicture}\par\vskip0.5ex%
   \CEMCS@frametitlestrut@start%
   \insertframetitle%
   \nolinebreak%
   \CEMCS@frametitlestrut@end%
+  \par\vskip0.5ex%
+  \begin{tikzpicture}
+    \fill[fg] (0,0) rectangle (\CEMCS@frametitle@logo@boxwidth, 1pt);
+  \end{tikzpicture}\par%
   \end{beamercolorbox}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, inner sep=0pt, xshift=-\CEMCS@frametitle@logo@logoshift, yshift=-\CEMCS@frametitle@logo@logoshift]
+    at (current page.north east) {
+      \includegraphics[width=\CEMCS@frametitle@logo@logowidth]{logo.png}
+    };
+  \end{tikzpicture}%
 }
 \setbeamertemplate{frametitle continuation}{%
   \usebeamerfont{frametitle}
@@ -116,7 +134,7 @@
 \setbeamertemplate{progress bar in head/foot}{
   \nointerlineskip
   \setlength{\CEMCS@progressinheadfoot}{%
-    \paperwidth * \ratio{\insertframenumber pt}{\inserttotalframenumber pt}%
+    \dimexpr \paperwidth * \insertframenumber / \inserttotalframenumber \relax
   }%
   \begin{beamercolorbox}[wd=\paperwidth]{progress bar in head/foot}
     \begin{tikzpicture}
