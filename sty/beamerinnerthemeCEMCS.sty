@@ -73,9 +73,9 @@
 }
 \setbeamertemplate{title graphic}{
   \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=north, yshift=-2em] at (current page.north) {
+    \node[anchor=north west, xshift=5pt, yshift=-5pt] at (current page.north west) {
       \ifx\inserttitlegraphic\@empty
-        \includegraphics[width=0.6\paperwidth]{logo_title.png}%
+        \includegraphics[width=0.35\paperwidth]{logo_title.png}%
       \else
         \inserttitlegraphic%
       \fi
