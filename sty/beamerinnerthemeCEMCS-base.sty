@@ -54,11 +54,13 @@
       }
     }
   \centering
+  \setbeamertemplate{frametitle}[standout]%
   \usebeamercolor[fg]{palette primary}
   \usebeamerfont{standout}
 }
   \apptocmd{\beamer@reseteecodes}{%
     \ifbool{CEMCS@standout}{
+      \setbeamertemplate{frametitle}[logo]%
       \endgroup
       \boolfalse{CEMCS@standout}
     }{}
