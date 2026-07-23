@@ -75,29 +75,29 @@
     \usebeamertemplate*{frame numbering}%
   \end{beamercolorbox}%
 }
-\newlength{\CEMCS@frametitle@verticalpadding}
-\setlength{\CEMCS@frametitle@verticalpadding}{2.2ex}
+
+% frametitle
+\newlength{\CEMCS@frametitle@logo@toppadding}
+\setlength{\CEMCS@frametitle@logo@toppadding}{3ex}
+\newlength{\CEMCS@frametitle@logo@bottompadding}
+\setlength{\CEMCS@frametitle@logo@bottompadding}{0.4ex}
 \newlength{\CEMCS@frametitle@logo@logowidth}
 \setlength{\CEMCS@frametitle@logo@logowidth}{30pt}
 \newlength{\CEMCS@frametitle@logo@logoshift}
 \setlength{\CEMCS@frametitle@logo@logoshift}{5pt}
 \newlength{\CEMCS@frametitle@logo@leftpadding}
-\setlength{\CEMCS@frametitle@logo@leftpadding}{2em}
+\setlength{\CEMCS@frametitle@logo@leftpadding}{1.5em}
 \newlength{\CEMCS@frametitle@logo@rightpadding}
 \setlength{\CEMCS@frametitle@logo@rightpadding}{\dimexpr\CEMCS@frametitle@logo@logowidth+\CEMCS@frametitle@logo@logoshift*2\relax}
 \newlength{\CEMCS@frametitle@logo@boxwidth}
 \setlength{\CEMCS@frametitle@logo@boxwidth}{\dimexpr\paperwidth-\CEMCS@frametitle@logo@leftpadding-\CEMCS@frametitle@logo@rightpadding\relax}
-\typeout{CEMCS debug: boxwidth = \the\CEMCS@frametitle@logo@boxwidth, rightpadding = \the\CEMCS@frametitle@logo@rightpadding}
-\setbeamercolor{debugbg}{bg=gray!20, fg=black}
 
 \newcommand{\CEMCS@frametitlestrut@start}{%
-  \sbox{\@tempboxa}{%
-    \ifcsdef{CEMCS@frametitleformat}{\CEMCS@frametitleformat X}{X}%
-  }%
-  \rule{0pt}{\dimexpr\CEMCS@frametitle@verticalpadding+\ht\@tempboxa+\dp\@tempboxa\relax}%
+  \rule{0pt}{\dimexpr\CEMCS@frametitle@logo@toppadding+\ht\@tempboxa\relax}%
 }
-\newcommand{\CEMCS@frametitlestrut@end}{
-  \rule[-\CEMCS@frametitle@verticalpadding]{0pt}{\CEMCS@frametitle@verticalpadding}
+\newcommand{\CEMCS@frametitlestrut@end}{%
+  \rule[-\dimexpr\CEMCS@frametitle@logo@bottompadding+\dp\@tempboxa\relax]%
+    {0pt}{\dimexpr\CEMCS@frametitle@logo@bottompadding+\dp\@tempboxa\relax}%
 }
 \defbeamertemplate{frametitle}{logo}{%
   \nointerlineskip%
@@ -106,13 +106,16 @@
       sep=0pt,%
       leftskip=\CEMCS@frametitle@logo@leftpadding,%
       rightskip=\CEMCS@frametitle@logo@rightpadding,%
-    ]{debugbg}%
-  \vskip1ex%
+    ]{frametitle}%
+  \sbox{\@tempboxa}{%
+    \ifcsdef{CEMCS@frametitleformat}{\CEMCS@frametitleformat Xy}{Xy}%
+  }%
   \CEMCS@frametitlestrut@start%
   \insertframetitle%
   \nolinebreak%
   \CEMCS@frametitlestrut@end%
-  \par\vskip0.5ex%
+  \par%
+  \nointerlineskip%
   \begin{tikzpicture}
     \fill[fg] (0,0) rectangle (\CEMCS@frametitle@logo@boxwidth, 1pt);
   \end{tikzpicture}\par%
