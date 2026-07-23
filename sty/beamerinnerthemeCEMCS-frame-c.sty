@@ -1,0 +1,19 @@
+%%
+%% This is file `beamerinnerthemeCEMCS-frame-c.sty',
+%% --- frame key `c' (centered) ---
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeCEMCS-frame-c}[2025/07/23 CEMCS frame key `c']
+
+% --- centered frame key ---
+\define@key{beamerframe}{c}[true]{%
+  \beamer@frametopskip=0pt plus 1fill\relax%
+  \beamer@framebottomskip=0pt plus 1fill\relax%
+  \beamer@frametopskipautobreak=0pt plus .4\paperheight\relax%
+  \beamer@framebottomskipautobreak=0pt plus .6\paperheight\relax%
+  \def\beamer@initfirstlineunskip{}%
+}
+
+\endinput
+%%
+%% End of file `beamerinnerthemeCEMCS-frame-c.sty'.

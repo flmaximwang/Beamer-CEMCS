@@ -1,0 +1,41 @@
+%%
+%% This is file `beamerinnerthemeCEMCS-frame-standout.sty',
+%% --- frame key `standout' ---
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeCEMCS-frame-standout}[2025/07/23 CEMCS frame key `standout']
+
+% --- standout frame key ---
+\providebool{CEMCS@standout}
+\define@key{beamerframe}{standout}[true]{%
+  \booltrue{CEMCS@standout}
+  \begingroup
+    \setkeys{beamerframe}{c}
+    \setkeys{beamerframe}{noframenumbering}
+    \ifbeamercolorempty[bg]{palette primary}{%
+      \setbeamercolor{background canvas}{%
+        use=palette primary,
+        bg=-palette primary.fg
+      }
+    }{%
+      \setbeamercolor{background canvas}{%
+        use=palette primary,
+        bg=palette primary.bg
+      }
+    }
+  \centering
+  \setbeamertemplate{frametitle}[standout]%
+  \usebeamercolor[fg]{palette primary}
+  \usebeamerfont{standout}
+}
+  \apptocmd{\beamer@reseteecodes}{%
+    \ifbool{CEMCS@standout}{
+      \setbeamertemplate{frametitle}[logo]%
+      \endgroup
+      \boolfalse{CEMCS@standout}
+    }{}
+  }{}{}
+
+\endinput
+%%
+%% End of file `beamerinnerthemeCEMCS-frame-standout.sty'.

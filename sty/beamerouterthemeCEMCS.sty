@@ -24,9 +24,11 @@
 \RequirePackage{pgfopts}
 
 % --- Load sub-modules ---
-% Order: base (pgfkeys, templates) before frametitle (uses paperwidth)
+% Order: base (pgfkeys, templates) before frametitle (uses paperwidth).
+%         frametitle-standout is independent (loaded after base, any order).
 \RequirePackage{beamerouterthemeCEMCS-base}
 \RequirePackage{beamerouterthemeCEMCS-frametitle}
+\RequirePackage{beamerouterthemeCEMCS-frametitle-standout}
 
 \newcommand{\CEMCS@outer@setdefaults}{%
   \pgfkeys{/CEMCS/outer/.cd,

@@ -1,0 +1,22 @@
+%%
+%% This is file `beamerouterthemeCEMCS-frametitle-standout.sty',
+%% --- frametitle template: standout ---
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemeCEMCS-frametitle-standout}[2025/07/23 CEMCS frametitle standout template]
+
+% --- frametitle: standout (for plain/standout frames, logo at top-left) ---
+\defbeamertemplate{frametitle}{standout}{%
+  \nointerlineskip
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[white] (current page.north west) rectangle
+      ([yshift=-1.7cm]current page.north east);
+    \node[anchor=north west, xshift=5pt, yshift=-5pt] at (current page.north west) {
+      \includegraphics[width=0.35\paperwidth]{logo_title.png}
+    };
+  \end{tikzpicture}%
+}
+
+\endinput
+%%
+%% End of file `beamerouterthemeCEMCS-frametitle-standout.sty'.

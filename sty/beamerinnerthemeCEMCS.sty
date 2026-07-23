@@ -25,8 +25,11 @@
 \RequirePackage{pgfopts}
 
 % --- Load sub-modules ---
-% Order: base (defines \CEMCS@parskip) before block (uses it)
+% Order: base (defines \CEMCS@parskip) before block (uses it).
+%         frame-c must precede frame-standout (standout uses `c').
 \RequirePackage{beamerinnerthemeCEMCS-base}
+\RequirePackage{beamerinnerthemeCEMCS-frame-c}        % frame key `c' (centered)
+\RequirePackage{beamerinnerthemeCEMCS-frame-standout}  % frame key `standout'
 \RequirePackage{beamerinnerthemeCEMCS-section}
 \RequirePackage{beamerinnerthemeCEMCS-title}
 \RequirePackage{beamerinnerthemeCEMCS-block}
