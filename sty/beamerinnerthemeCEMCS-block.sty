@@ -1,0 +1,64 @@
+%%
+%% This is file `beamerinnerthemeCEMCS-block.sty',
+%% --- block begin / end templates ---
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeCEMCS-block}[2025/07/23 CEMCS block theme]
+
+\newlength{\CEMCS@blocksep}
+\newlength{\CEMCS@blockadjust}
+\setlength{\CEMCS@blocksep}{0.75ex}
+\setlength{\CEMCS@blockadjust}{0.25ex}
+
+\providecommand{\CEMCS@strut}{%
+  \vphantom{ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()}%
+}
+
+\newcommand{\CEMCS@block}[1]{
+  \par\vskip\medskipamount%
+  \setlength{\parskip}{0pt}
+  \ifbeamercolorempty[bg]{block title#1}{%
+    \begin{beamercolorbox}[rightskip=0pt plus 4em]{block title#1}}{%
+  \ifbeamercolorempty[bg]{block title}{%
+    \begin{beamercolorbox}[rightskip=0pt plus 4em]{block title#1}%
+  }%
+  {%
+    \begin{beamercolorbox}[
+      sep=\dimexpr\CEMCS@blocksep-\CEMCS@blockadjust\relax,
+      leftskip=\CEMCS@blockadjust,
+      rightskip=\dimexpr\CEMCS@blockadjust plus 4em\relax
+    ]{block title#1}%
+  }}%
+      \usebeamerfont*{block title#1}%
+      \CEMCS@strut%
+      \insertblocktitle%
+      \CEMCS@strut%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  \ifbeamercolorempty[bg]{block body#1}{%
+    \begin{beamercolorbox}[vmode]{block body#1}}{
+  \ifbeamercolorempty[bg]{block body}{%
+    \begin{beamercolorbox}[vmode]{block body#1}%
+  }{%
+    \begin{beamercolorbox}[sep=\CEMCS@blocksep, vmode]{block body#1}%
+    \vspace{-\CEMCS@parskip}
+  }}%
+      \usebeamerfont{block body#1}%
+      \setlength{\parskip}{\CEMCS@parskip}%
+}
+
+% --- normal block ---
+\setbeamertemplate{block begin}{\CEMCS@block{}}
+\setbeamertemplate{block end}{\end{beamercolorbox}\vspace*{0.2ex}}
+
+% --- alerted block ---
+\setbeamertemplate{block alerted begin}{\CEMCS@block{ alerted}}
+\setbeamertemplate{block alerted end}{\end{beamercolorbox}\vspace*{0.2ex}}
+
+% --- example block ---
+\setbeamertemplate{block example begin}{\CEMCS@block{ example}}
+\setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
+
+\endinput
+%%
+%% End of file `beamerinnerthemeCEMCS-block.sty'.

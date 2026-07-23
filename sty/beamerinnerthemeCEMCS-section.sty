@@ -1,0 +1,117 @@
+%%
+%% This is file `beamerinnerthemeCEMCS-section.sty',
+%% --- section/subsection page, progress bar ---
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeCEMCS-section}[2025/07/23 CEMCS section page theme]
+
+\RequirePackage{tikz}
+
+% --- pgfkeys: sectionpage ---
+\pgfkeys{
+  /CEMCS/inner/sectionpage/.cd,
+    .is choice,
+    none/.code=\CEMCS@disablesectionpage,
+    simple/.code={\CEMCS@enablesectionpage
+                  \setbeamertemplate{section page}[simple]},
+    progressbar/.code={\CEMCS@enablesectionpage
+                       \setbeamertemplate{section page}[progressbar]},
+}
+
+% --- pgfkeys: subsectionpage ---
+\pgfkeys{
+  /CEMCS/inner/subsectionpage/.cd,
+    .is choice,
+    none/.code=\CEMCS@disablesubsectionpage,
+    simple/.code={\CEMCS@enablesubsectionpage
+                  \setbeamertemplate{section page}[simple]},
+    progressbar/.code={\CEMCS@enablesubsectionpage
+                       \setbeamertemplate{section page}[progressbar]},
+}
+
+% --- section page templates ---
+\defbeamertemplate{section page}{simple}{
+  \begin{center}
+    \usebeamercolor[fg]{section title}
+    \usebeamerfont{section title}
+    \insertsectionhead\par
+    \ifx\insertsubsectionhead\@empty\else
+      \usebeamercolor[fg]{subsection title}
+      \usebeamerfont{subsection title}
+      \insertsubsectionhead
+    \fi
+  \end{center}
+}
+
+\defbeamertemplate{section page}{progressbar}{
+  \centering
+  \begin{minipage}{22em}
+    \raggedright
+    \usebeamercolor[fg]{section title}
+    \usebeamerfont{section title}
+    \insertsectionhead\\[-1ex]
+    \usebeamertemplate*{progress bar in section page}
+    \par
+    \ifx\insertsubsectionhead\@empty\else%
+      \usebeamercolor[fg]{subsection title}%
+      \usebeamerfont{subsection title}%
+      \insertsubsectionhead
+    \fi
+  \end{minipage}
+  \par
+  \vspace{\baselineskip}
+}
+
+% --- enable / disable ---
+\newcommand{\CEMCS@disablesectionpage}{
+  \AtBeginSection{
+    % intentionally empty
+  }
+}
+\newcommand{\CEMCS@enablesectionpage}{
+  \AtBeginSection{
+    \ifbeamer@inframe
+      \sectionpage
+    \else
+      \frame[plain,c,noframenumbering]{\sectionpage}
+    \fi
+  }
+}
+
+% --- subsection page ---
+\setbeamertemplate{subsection page}{%
+  \usebeamertemplate*{section page}
+}
+\newcommand{\CEMCS@disablesubsectionpage}{
+  \AtBeginSubsection{
+    % intentionally empty
+  }
+}
+\newcommand{\CEMCS@enablesubsectionpage}{
+  \AtBeginSubsection{
+    \ifbeamer@inframe
+      \subsectionpage
+    \else
+      \frame[plain,c,noframenumbering]{\subsectionpage}
+    \fi
+  }
+}
+
+% --- progress bar in section page ---
+\newlength{\CEMCS@progressonsectionpage}
+\newlength{\CEMCS@progressonsectionpage@linewidth}
+\setlength{\CEMCS@progressonsectionpage@linewidth}{0.4pt}
+\setbeamertemplate{progress bar in section page}{
+  \setlength{\CEMCS@progressonsectionpage}{%
+    \textwidth * \ratio{\insertframenumber pt}{\inserttotalframenumber pt}%
+  }%
+  \begin{tikzpicture}
+    \fill[bg] (0,0) rectangle (\textwidth, \CEMCS@progressonsectionpage@linewidth);
+    \fill[fg] (0,0) rectangle (\CEMCS@progressonsectionpage, \CEMCS@progressonsectionpage@linewidth);
+  \end{tikzpicture}%
+}
+\def\inserttotalframenumber{100}
+
+\endinput
+%%
+%% End of file `beamerinnerthemeCEMCS-section.sty'.
