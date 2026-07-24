@@ -116,6 +116,19 @@ Edit `sty/beamercolorthemeCEMCS.sty`:
 ]{CEMCS}
 ```
 
+### Full-bleed background images
+
+Place a full-bleed image behind any frame with `\fullbleedimg`:
+
+```latex
+\begin{frame}[plain]{Title}
+  \fullbleedimg{timeline_param.png}
+\end{frame}
+```
+
+The image file (with extension) is resolved via `\graphicspath`, defaulting to `./assets/`.
+Pre-crop images to match the slide's aspect ratio (16:9 or 4:3) so the fill is distortion-free.
+
 ## Notes
 
 - The font fallback in `beamerfontthemeCEMCS.sty` will attempt to use Fira Sans if the Chinese fonts are not found.

@@ -1,0 +1,26 @@
+%%
+%% This is file `beamerinnerthemeCEMCS-macro.sty',
+%% --- utility macros: \fullbleedimg and future convenience commands ---
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeCEMCS-macro}[2026/07/24 CEMCS utility macros]
+
+\RequirePackage{tikz}
+
+% \fullbleedimg{<filename>}
+% Places <filename> as a full-bleed background image covering the entire slide.
+% The image is placed at the page's north-west corner with width=\paperwidth.
+% <filename> must include extension (e.g. "timeline_param.png").
+% Works inside any frame type (normal, standout, plain, etc.).
+% Must be called after \begin{frame}...\end{frame}, not before.
+\newcommand{\fullbleedimg}[1]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, inner sep=0] at (current page.north west)
+      {\includegraphics[width=\paperwidth]{#1}};
+  \end{tikzpicture}%
+}
+
+\endinput
+%%
+%% End of file `beamerinnerthemeCEMCS-macro.sty'.
+%%
