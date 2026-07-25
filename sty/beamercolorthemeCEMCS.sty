@@ -4,7 +4,7 @@
 %%
 %% The original source files were:
 %%
-%% beamercolorthemeCEMCS.dtx  (with options: `package')
+%% beamerthemeCEMCS.dtx  (with options: `package')
 %% ---------------------------------------------------------------------------
 %% Copyright 2015 Matthias Vogelgesang and the LaTeX community. A full list of
 %% contributors can be found at
@@ -20,12 +20,6 @@
 \ProvidesPackage{beamercolorthemeCEMCS}[2017/01/23 CEMCS color theme]
 \RequirePackage{pgfopts}
 \pgfkeys{
-  /CEMCS/color/block/.cd,
-    .is choice,
-    transparent/.code=\CEMCS@block@transparent,
-    fill/.code=\CEMCS@block@fill,
-}
-\pgfkeys{
   /CEMCS/color/background/.cd,
     .is choice,
     dark/.code=\CEMCS@colors@dark,
@@ -34,7 +28,6 @@
 \newcommand{\CEMCS@color@setdefaults}{
   \pgfkeys{/CEMCS/color/.cd,
     background=light,
-    block=transparent,
   }
 }
 \definecolor{CEMCSDarkBlue}{HTML}{1A365D}   % 主色
@@ -94,39 +87,27 @@
   use=progress bar,
   parent=progress bar
 }
-\newcommand{\CEMCS@block@transparent}{
-  \setbeamercolor{block title}{%
-    use=normal text,
-    fg=normal text.fg,
-    bg=
-  }
-  \setbeamercolor{block body}{
-    bg=
-  }
+% --- block colors: transparent (no background) ---
+\setbeamercolor{block title}{%
+  use=normal text,
+  fg=normal text.fg,
+  bg=
 }
-\newcommand{\CEMCS@block@fill}{
-  \setbeamercolor{block title}{%
-    use=normal text,
-    fg=normal text.fg,
-    bg=normal text.bg!80!fg
-  }
-  \setbeamercolor{block body}{
-    use={block title, normal text},
-    bg=block title.bg!50!normal text.bg
-  }
+\setbeamercolor{block body}{%
+  bg=
 }
 \setbeamercolor{block title alerted}{%
-    use={block title, alerted text},
-    bg=block title.bg,
-    fg=alerted text.fg
+  use=alerted text,
+  fg=alerted text.fg,
+  bg=
 }
 \setbeamercolor{block title example}{%
-    use={block title, example text},
-    bg=block title.bg,
-    fg=example text.fg
+  use=example text,
+  fg=example text.fg,
+  bg=
 }
-\setbeamercolor{block body alerted}{use=block body, parent=block body}
-\setbeamercolor{block body example}{use=block body, parent=block body}
+\setbeamercolor{block body alerted}{bg=}
+\setbeamercolor{block body example}{bg=}
 \setbeamercolor{footnote}{fg=normal text.fg!90}
 \setbeamercolor{footnote mark}{fg=.}
 \setbeamercolor{footline}{use=normal text, fg=normal text.fg!50!normal text.bg}

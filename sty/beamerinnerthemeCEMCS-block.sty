@@ -1,61 +1,69 @@
 %%
 %% This is file `beamerinnerthemeCEMCS-block.sty',
 %% --- block begin / end templates ---
+%%    块环境（block / alertedblock / exampleblock）的标题栏和主体排版
 %%
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerinnerthemeCEMCS-block}[2025/07/23 CEMCS block theme]
 
+% --- 间距长度 ---
+% \CEMCS@blocksep:   块 body 内边距（左右+上下）
+% \CEMCS@blockadjust: 标题栏的内边距微调量
+%                     标题栏实际 sep = blocksep - blockadjust（比 body 更紧）
 \newlength{\CEMCS@blocksep}
 \newlength{\CEMCS@blockadjust}
 \setlength{\CEMCS@blocksep}{0.75ex}
 \setlength{\CEMCS@blockadjust}{0.25ex}
 
+% --- 占位 strut，保证标题栏高度恒定 ---
+% 无论标题文字有无 ascender（h、l）或 descender（g、p），
+% box 高度都被 \vphantom 撑到一致，避免视觉跳动。
 \providecommand{\CEMCS@strut}{%
   \vphantom{ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()}%
 }
 
+% --- 通用 block 渲染宏 ---
+% #1 = 变体后缀（空 / " alerted" / " example"），
+%      通过拼接切换 Beamer color/font 模板名（如 block title alerted）。
+%      注意 " alerted" 前导空格是刻意的——拼接后恰好匹配 Beamer 命名约定。
 \newcommand{\CEMCS@block}[1]{
   \par\vskip\medskipamount%
-  \setlength{\parskip}{0pt}
-  \ifbeamercolorempty[bg]{block title#1}{%
-    \begin{beamercolorbox}[rightskip=0pt plus 4em]{block title#1}}{%
-  \ifbeamercolorempty[bg]{block title}{%
-    \begin{beamercolorbox}[rightskip=0pt plus 4em]{block title#1}%
-  }%
-  {%
-    \begin{beamercolorbox}[
-      sep=\dimexpr\CEMCS@blocksep-\CEMCS@blockadjust\relax,
-      leftskip=\CEMCS@blockadjust,
-      rightskip=\dimexpr\CEMCS@blockadjust plus 4em\relax
-    ]{block title#1}%
-  }}%
+  \setlength{\parskip}{0pt}%
+
+  % ──── 标题栏 (block title) ────
+  \begin{beamercolorbox}[
+    sep=\dimexpr\CEMCS@blocksep-\CEMCS@blockadjust\relax,
+    leftskip=\CEMCS@blockadjust,
+    rightskip=\dimexpr\CEMCS@blockadjust plus 4em\relax
+  ]{block title#1}%
       \usebeamerfont*{block title#1}%
       \CEMCS@strut%
       \insertblocktitle%
       \CEMCS@strut%
   \end{beamercolorbox}%
+
   \nointerlineskip%
-  \ifbeamercolorempty[bg]{block body#1}{%
-    \begin{beamercolorbox}[vmode]{block body#1}}{
-  \ifbeamercolorempty[bg]{block body}{%
-    \begin{beamercolorbox}[vmode]{block body#1}%
-  }{%
-    \begin{beamercolorbox}[sep=\CEMCS@blocksep, vmode]{block body#1}%
-    \vspace{-\CEMCS@parskip}
-  }}%
-      \usebeamerfont{block body#1}%
-      \setlength{\parskip}{\CEMCS@parskip}%
+
+  % ──── 主体 (block body) ────
+  \begin{beamercolorbox}[sep=\CEMCS@blocksep, vmode]{block body#1}%
+    \vspace{-\CEMCS@parskip}%
+    \usebeamerfont{block body#1}%
+    \setlength{\parskip}{\CEMCS@parskip}%
 }
 
-% --- normal block ---
+
+% --- 注册三种 block 到 Beamer 模板系统 ---
+% #1 参数决定拼接后的 color/font 模板名，产生视觉差异
+
+% 普通 block → block title / block body
 \setbeamertemplate{block begin}{\CEMCS@block{}}
 \setbeamertemplate{block end}{\end{beamercolorbox}\vspace*{0.2ex}}
 
-% --- alerted block ---
+% 警告 block → block title alerted / block body alerted
 \setbeamertemplate{block alerted begin}{\CEMCS@block{ alerted}}
 \setbeamertemplate{block alerted end}{\end{beamercolorbox}\vspace*{0.2ex}}
 
-% --- example block ---
+% 示例 block → block title example / block body example
 \setbeamertemplate{block example begin}{\CEMCS@block{ example}}
 \setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
 
