@@ -5,9 +5,29 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerouterthemeCEMCS-footline}[2025/07/25 CEMCS footline and frame footer templates]
 
+% --- per-frame footer text ---
+% Usage:
+%   \setdefaultframefooter{\insertshortinstitute}   % global default (preamble)
+%   \framefooter{My text}      % before \begin{frame} to override
+%   \resetframefooter          % after \end{frame} to restore default
+%
+% NOTE: set BEFORE \begin{frame}, because Beamer renders footline
+%       before the frame body.
+\newcommand{\CEMCS@framefooter}{\relax}
+\newcommand{\CEMCS@framefooter@default}{\relax}
+\newcommand{\framefooter}[1]{\gdef\CEMCS@framefooter{#1}}
+\newcommand{\setdefaultframefooter}[1]{%
+  \gdef\CEMCS@framefooter@default{#1}%
+  \gdef\CEMCS@framefooter{#1}%
+}
+\newcommand{\resetframefooter}{%
+  \let\CEMCS@framefooter\CEMCS@framefooter@default
+}
+
 % --- frame footer ---
 \defbeamertemplate{frame footer}{none}{}
-\defbeamertemplate{frame footer}{custom}[1]{ #1 }
+\defbeamertemplate{frame footer}{custom}{ \CEMCS@framefooter }
+\setbeamertemplate{frame footer}[custom]
 
 % --- footline ---
 \defbeamertemplate{footline}{plain}{%

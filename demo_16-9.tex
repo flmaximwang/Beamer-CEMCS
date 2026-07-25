@@ -1,6 +1,9 @@
 \documentclass[aspectratio=169]{beamer}
 \usetheme{CEMCS}
 
+% --- 自定义 frame footer 文字，作用于之后的所有帧 ---
+\setdefaultframefooter{\insertshortinstitute}
+
 \title{CEMCS Beamer Theme}
 \subtitle{16:9 presentation}
 \date{\today}
@@ -21,6 +24,17 @@
     \item Item 3 --- 霞鹜文楷正文字体
   \end{itemize}
 \end{frame}
+
+% --- 此帧的 footer 覆盖全局设置 ---
+% \framefooter 必须放在 \begin{frame} 之前，因为 footline 在 body 之前渲染
+\framefooter{CEMCS Seminar, Spring 2026}
+\begin{frame}{Frame Footer 演示}
+  这一帧的 footline 左侧显示 "CEMCS Seminar, Spring 2026"。
+
+  （覆盖值会持续到下一次被 \texttt{\string\framefooter} 修改为止。）
+\end{frame}
+% --- 手动恢复为全局默认 ---
+\resetframefooter
 
 \begin{frame}[fragile]{Code}
   \begin{verbatim}
