@@ -6,9 +6,10 @@
 \ProvidesPackage{beamerouterthemeCEMCS-frametitle-continuation}[2025/07/25 CEMCS frametitle continuation template]
 
 % --- frametitle continuation (for allowframebreaks) ---
+% 默认为罗马数字，这里修改为阿拉伯数字
 \setbeamertemplate{frametitle continuation}{%
   \usebeamerfont{frametitle}
-  \romannumeral \insertcontinuationcount
+  \insertcontinuationcount
 }
 
 \endinput

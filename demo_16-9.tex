@@ -3,6 +3,8 @@
 
 % --- 自定义 frame footer 文字，作用于之后的所有帧 ---
 \setdefaultframefooter{\insertshortinstitute}
+% --- 使用 cell 的引用格式 ---
+\bibliographystyle{cell}
 
 \title{CEMCS Beamer Theme}
 \subtitle{16:9 presentation}
@@ -115,6 +117,23 @@
 \section{Full-bleed Image}
 \begin{frame}[plain]{Full-bleed Background}
   \fullbleedimg{logo_title.png}
+\end{frame}
+
+% --- References ---
+\section{References}
+\begin{frame}[fragile]{Citing References}
+  Beamer 中在正文需要用 \verb|\...| 来避免 \ 被当成命令解析。
+  例如 \verb|\cite|、\verb|\bibliographystyle{cell}|。
+  \begin{itemize}
+    \item 氢键网络介导的寡聚体设计~\cite{Boyken2016_7EBAEL3E}
+    \item RPXDock 序列无关蛋白对接方法~\cite{Sheffler2023_GCAXUCRF}
+    \item 自组装环状蛋白同源寡聚体的计算设计~\cite{Fallas2017_39EQJ9VV}
+  \end{itemize}
+\end{frame}
+
+% \bibliographystyle 必须放在 frame 之外，否则 allowframebreaks 会重复写入 .aux
+\begin{frame}[allowframebreaks]{References}
+  \bibliography{demo}
 \end{frame}
 
 \begin{frame}[standout]{Ending}
