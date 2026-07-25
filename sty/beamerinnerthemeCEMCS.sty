@@ -27,7 +27,26 @@
 % --- Load sub-modules ---
 % Order: base (defines \CEMCS@parskip) before block (uses it).
 %         frame-c must precede frame-standout (standout uses `c').
-\RequirePackage{beamerinnerthemeCEMCS-base}
+% --- itemize ---
+\setbeamertemplate{itemize items}{\textbullet}
+
+% --- caption ---
+\setbeamertemplate{caption label separator}{: }
+\setbeamertemplate{caption}[numbered]
+
+% --- footnote ---
+\setbeamertemplate{footnote}{%
+  \parindent 0em\noindent%
+  \raggedright
+  \usebeamercolor{footnote}\hbox to 0.8em{\hfil\insertfootnotemark}\insertfootnotetext\par%
+}
+
+% --- parskip & linespread ---
+\newlength{\CEMCS@parskip}
+\setlength{\CEMCS@parskip}{0.5em}
+\setlength{\parskip}{\CEMCS@parskip}
+\linespread{1.15}
+
 \RequirePackage{beamerinnerthemeCEMCS-frame-c}        % frame key `c' (centered)
 \RequirePackage{beamerinnerthemeCEMCS-frame-standout}  % frame key `standout'
 \RequirePackage{beamerinnerthemeCEMCS-section}
