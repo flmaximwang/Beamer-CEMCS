@@ -139,3 +139,7 @@ Pre-crop images to match the slide's aspect ratio (16:9 or 4:3) so the fill is d
 - The font fallback in `beamerfontthemeCEMCS.sty` will attempt to use Fira Sans if the Chinese fonts are not found.
 - The `SourceHanSansSC(0)/m/it` font warning is harmless — Source Han Sans SC has no italic variant.
 - Asset images (logo.png, logo_title.png) are searched relative to the document's `\graphicspath`.
+
+## Development
+
+- Read `docs/commit-rules` before commiting

@@ -1,0 +1,6 @@
+- Commits begin with
+  - feat: new features
+  - refactor: code restructuring, etc. Used to be called chore
+  - fix: bug fix
+  - docs: things about docs
+- Do not do multiple things in commits
