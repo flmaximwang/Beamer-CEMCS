@@ -77,7 +77,12 @@ CEMCS/
 ├── sty/
 │   ├── beamerthemeCEMCS.sty         # Main theme
 │   ├── beamerinnerthemeCEMCS.sty    # Title page, blocks, items
-│   ├── beamerouterthemeCEMCS.sty    # Headline, footline, frametitle
+│   ├── beamerouterthemeCEMCS.sty         # Pgfkeys, numbering, progress bar, appendix + module loader
+│   ├── beamerouterthemeCEMCS-headline.sty      # Headline templates
+│   ├── beamerouterthemeCEMCS-footline.sty       # Footline & frame footer templates
+│   ├── beamerouterthemeCEMCS-frametitle-logo.sty   # Frametitle logo template
+│   ├── beamerouterthemeCEMCS-frametitle-continuation.sty  # Frametitle continuation template
+│   └── beamerouterthemeCEMCS-frametitle-standout.sty  # Frametitle standout template
 │   ├── beamercolorthemeCEMCS.sty    # Color definitions
 │   └── beamerfontthemeCEMCS.sty     # Font configuration
 ├── assets/

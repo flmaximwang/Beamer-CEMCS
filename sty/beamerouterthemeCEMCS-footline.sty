@@ -1,0 +1,25 @@
+%%
+%% This is file `beamerouterthemeCEMCS-footline.sty',
+%% --- footline and frame footer templates ---
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemeCEMCS-footline}[2025/07/25 CEMCS footline and frame footer templates]
+
+% --- frame footer ---
+\defbeamertemplate{frame footer}{none}{}
+\defbeamertemplate{frame footer}{custom}[1]{ #1 }
+
+% --- footline ---
+\defbeamertemplate{footline}{plain}{%
+  \begin{beamercolorbox}[wd=\textwidth, sep=3ex]{footline}%
+    \usebeamerfont{page number in head/foot}%
+    \usebeamertemplate*{frame footer}%
+    \hfill%
+    \usebeamertemplate*{frame numbering}%
+  \end{beamercolorbox}%
+}
+
+\endinput
+%%
+%% End of file `beamerouterthemeCEMCS-footline.sty'.
+%%

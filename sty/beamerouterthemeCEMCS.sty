@@ -17,17 +17,76 @@
 %% International License (https://creativecommons.org/licenses/by-sa/4.0/).
 %% ---------------------------------------------------------------------------
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerouterthemeCEMCS}[2017/01/23 CEMCS outer theme]
+\ProvidesPackage{beamerouterthemeCEMCS}[2025/07/25 CEMCS outer theme]
 
 \RequirePackage{etoolbox}
 \RequirePackage{calc}
 \RequirePackage{pgfopts}
 
+% --- pgfkeys: numbering ---
+\pgfkeys{
+  /CEMCS/outer/numbering/.cd,
+    .is choice,
+    none/.code=\setbeamertemplate{frame numbering}[none],
+    counter/.code=\setbeamertemplate{frame numbering}[counter],
+    fraction/.code=\setbeamertemplate{frame numbering}[fraction],
+}
+
+% --- pgfkeys: frame-layout (only 'none' is used) ---
+\pgfkeys{
+  /CEMCS/outer/frame-layout/.cd,
+    .is choice,
+    none/.code={%
+      \setbeamertemplate{headline}[plain]
+      \setbeamertemplate{frametitle}[logo]
+      \setbeamertemplate{footline}[plain]
+    },
+}
+
+% --- navigation symbols ---
+\setbeamertemplate{navigation symbols}{}
+
+% --- frame numbering ---
+\defbeamertemplate{frame numbering}{none}{}
+\defbeamertemplate{frame numbering}{counter}{\insertframenumber}
+\defbeamertemplate{frame numbering}{fraction}{%
+  \insertframenumber/\inserttotalframenumber
+}
+
+% --- progress bar in head/foot ---
+\newlength{\CEMCS@progressinheadfoot}
+\newlength{\CEMCS@progressinheadfoot@linewidth}
+\setlength{\CEMCS@progressinheadfoot@linewidth}{0.4pt}
+\setbeamertemplate{progress bar in head/foot}{%
+  \nointerlineskip
+  \setlength{\CEMCS@progressinheadfoot}{%
+    \dimexpr \paperwidth * \insertframenumber / \inserttotalframenumber \relax
+  }%
+  \begin{beamercolorbox}[wd=\paperwidth]{progress bar in head/foot}
+    \begin{tikzpicture}
+      \fill[bg] (0,0) rectangle (\paperwidth, \CEMCS@progressinheadfoot@linewidth);
+      \fill[fg] (0,0) rectangle (\CEMCS@progressinheadfoot, \CEMCS@progressinheadfoot@linewidth);
+    \end{tikzpicture}%
+  \end{beamercolorbox}
+}
+
+% --- appendix: disable numbering and progress bar ---
+\AtBeginDocument{%
+  \apptocmd{\appendix}{%
+    \pgfkeys{%
+      /CEMCS/outer/.cd,
+      numbering=none,
+      frame-layout=none}
+    }{}{}
+}
+
 % --- Load sub-modules ---
-% Order: base (pgfkeys, templates) before frametitle (uses paperwidth).
-%         frametitle-standout is independent (loaded after base, any order).
-\RequirePackage{beamerouterthemeCEMCS-base}
-\RequirePackage{beamerouterthemeCEMCS-frametitle}
+% Order: headline/footline before frametitle (uses paperwidth).
+%         frametitle-standout is independent (loaded after frametitle).
+\RequirePackage{beamerouterthemeCEMCS-headline}
+\RequirePackage{beamerouterthemeCEMCS-footline}
+\RequirePackage{beamerouterthemeCEMCS-frametitle-logo}
+\RequirePackage{beamerouterthemeCEMCS-frametitle-continuation}
 \RequirePackage{beamerouterthemeCEMCS-frametitle-standout}
 
 \newcommand{\CEMCS@outer@setdefaults}{%
