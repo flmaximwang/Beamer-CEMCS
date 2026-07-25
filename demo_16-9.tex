@@ -14,6 +14,7 @@
 
 \maketitle
 
+% --- sectionpage=progressbar (default) ---
 \section{Templates}
 \begin{frame}{Text + Itemize}
   Hello, world!
@@ -43,6 +44,8 @@
   \end{verbatim}
 \end{frame}
 
+% --- sectionpage=simple ---
+\metroset{sectionpage=simple}
 \section{Typography}
 \begin{frame}{Typography Examples}
   这是正文内容，使用霞鹜文楷字体。
@@ -68,6 +71,27 @@
   \end{figure}
 \end{frame}
 
+% --- sectionpage=none ---
+\metroset{sectionpage=none}
+\section{Blocks and Boxes}
+
+\begin{frame}{Definition and Theorem}
+  \begin{definition}
+    这是一个定义环境，sectionpage=none 时不会有 section
+    过渡页，直接从上一节跳转到这一节。
+  \end{definition}
+
+  \begin{theorem}
+    这是一个定理环境。
+  \end{theorem}
+
+  \begin{proof}
+    证明过程。
+  \end{proof}
+\end{frame}
+
+% --- sectionpage=progressbar 再次 ---
+\metroset{sectionpage=progressbar}
 \section{Full-bleed Image}
 \begin{frame}[plain]{Full-bleed Background}
   \fullbleedimg{logo_title.png}
