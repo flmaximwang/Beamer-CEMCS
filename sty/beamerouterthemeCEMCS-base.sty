@@ -17,26 +17,26 @@
     fraction/.code=\setbeamertemplate{frame numbering}[fraction],
 }
 
-% --- pgfkeys: progressbar ---
+% --- pgfkeys: frame-layout ---
 \pgfkeys{
-  /CEMCS/outer/progressbar/.cd,
+  /CEMCS/outer/frame-layout/.cd,
     .is choice,
     none/.code={%
       \setbeamertemplate{headline}[plain]
       \setbeamertemplate{frametitle}[logo]
       \setbeamertemplate{footline}[plain]
     },
-    head/.code={\pgfkeys{/CEMCS/outer/progressbar=none}
+    head/.code={\pgfkeys{/CEMCS/outer/frame-layout=none}
       \addtobeamertemplate{headline}{}{%
         \usebeamertemplate*{progress bar in head/foot}
       }
     },
-    frametitle/.code={\pgfkeys{/CEMCS/outer/progressbar=none}
+    frametitle/.code={\pgfkeys{/CEMCS/outer/frame-layout=none}
       \addtobeamertemplate{frametitle}{}{%
         \usebeamertemplate*{progress bar in head/foot}
       }
     },
-    foot/.code={\pgfkeys{/CEMCS/outer/progressbar=none}
+    foot/.code={\pgfkeys{/CEMCS/outer/frame-layout=none}
       \addtobeamertemplate{footline}{}{%
         \usebeamertemplate*{progress bar in head/foot}%
       }
@@ -93,7 +93,7 @@
     \pgfkeys{%
       /CEMCS/outer/.cd,
       numbering=none,
-      progressbar=none}
+      frame-layout=none}
     }{}{}
 }
 
