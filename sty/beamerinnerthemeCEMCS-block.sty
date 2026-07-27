@@ -2,9 +2,12 @@
 %% This is file `beamerinnerthemeCEMCS-block.sty',
 %% --- block begin / end templates ---
 %%    块环境（block / alertedblock / exampleblock）的标题栏和主体排版
+%%    整体圆角边框 + 主题色标题栏 + 白色标题文字
 %%
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerinnerthemeCEMCS-block}[2025/07/23 CEMCS block theme]
+
+\RequirePackage{tikz}
 
 % --- 间距长度 ---
 % \CEMCS@blocksep:   块 body 内边距（左右+上下）
@@ -16,56 +19,82 @@
 \setlength{\CEMCS@blockadjust}{0.25ex}
 
 % --- 占位 strut，保证标题栏高度恒定 ---
-% 无论标题文字有无 ascender（h、l）或 descender（g、p），
-% box 高度都被 \vphantom 撑到一致，避免视觉跳动。
 \providecommand{\CEMCS@strut}{%
   \vphantom{ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()}%
 }
 
+% --- 边框粗细 ---
+\newlength{\CEMCS@blockborderwidth}
+\setlength{\CEMCS@blockborderwidth}{0.5pt}
+
+% --- 块内容存储 box ---
+\newsavebox{\CEMCS@blockbox}
+
+% --- 存储 block 变体（空 / alerted / example），供 end 模板使用 ---
+\newcommand{\CEMCS@blockvariant}{}
+
 % --- 通用 block 渲染宏 ---
-% #1 = 变体后缀（空 / " alerted" / " example"），
-%      通过拼接切换 Beamer color/font 模板名（如 block title alerted）。
-%      注意 " alerted" 前导空格是刻意的——拼接后恰好匹配 Beamer 命名约定。
-\newcommand{\CEMCS@block}[1]{
-  \par\vskip\medskipamount%
+% #1 = 变体后缀（空 / " alerted" / " example"）
+\newcommand{\CEMCS@block}[1]{%
+  \gdef\CEMCS@blockvariant{#1}%
+  \par\vskip\medskipamount
   \setlength{\parskip}{0pt}%
-
-  % ──── 标题栏 (block title) ────
-  \begin{beamercolorbox}[
-    sep=\dimexpr\CEMCS@blocksep-\CEMCS@blockadjust\relax,
-    leftskip=\CEMCS@blockadjust,
-    rightskip=\dimexpr\CEMCS@blockadjust plus 4em\relax
-  ]{block title#1}%
-      \usebeamerfont*{block title#1}%
-      \CEMCS@strut%
-      \insertblocktitle%
-      \CEMCS@strut%
-  \end{beamercolorbox}%
-
-  \nointerlineskip%
-
-  % ──── 主体 (block body) ────
-  \begin{beamercolorbox}[sep=\CEMCS@blocksep, vmode]{block body#1}%
-    \vspace{-\CEMCS@parskip}%
-    \usebeamerfont{block body#1}%
-    \setlength{\parskip}{\CEMCS@parskip}%
+  \setbox\CEMCS@blockbox=\vbox\bgroup
+    \hsize=\dimexpr\linewidth-2\CEMCS@blockborderwidth\relax
+    % ──── 标题栏 (block title) ────
+    \begin{beamercolorbox}[
+      sep=\dimexpr\CEMCS@blocksep-\CEMCS@blockadjust\relax,
+      leftskip=\CEMCS@blockadjust,
+      rightskip=\dimexpr\CEMCS@blockadjust plus 4em\relax
+    ]{block title#1}%
+        \usebeamerfont*{block title#1}%
+        \CEMCS@strut%
+        \insertblocktitle%
+        \CEMCS@strut%
+    \end{beamercolorbox}%
+    \nointerlineskip%
+    % ──── 主体 (block body)，保持开启让用户内容进入 ────
+    \begin{beamercolorbox}[sep=\CEMCS@blocksep, vmode]{block body#1}%
+      \vspace{-\CEMCS@parskip}%
+      \usebeamerfont{block body#1}%
+      \setlength{\parskip}{\CEMCS@parskip}%
 }
 
+% --- 关闭 body 并绘制圆角边框 ---
+\newcommand{\CEMCS@finishblock}{%
+  \end{beamercolorbox}%
+  \egroup
+  \leavevmode
+  {% scope for color
+    \usebeamercolor[bg]{block title\CEMCS@blockvariant}%
+    \colorlet{CEMCSblockedge}{.}%
+    \begin{tikzpicture}
+      \node[
+        draw=CEMCSblockedge,
+        rounded corners=2pt,
+        line width=\CEMCS@blockborderwidth,
+        inner sep=0pt,
+        outer sep=0pt
+      ] {\box\CEMCS@blockbox};
+    \end{tikzpicture}%
+  }%
+  \par
+  \vspace*{0.2ex}%
+}
 
 % --- 注册三种 block 到 Beamer 模板系统 ---
-% #1 参数决定拼接后的 color/font 模板名，产生视觉差异
 
-% 普通 block → block title / block body
+% 普通 block
 \setbeamertemplate{block begin}{\CEMCS@block{}}
-\setbeamertemplate{block end}{\end{beamercolorbox}\vspace*{0.2ex}}
+\setbeamertemplate{block end}{\CEMCS@finishblock}
 
-% 警告 block → block title alerted / block body alerted
+% 警告 block
 \setbeamertemplate{block alerted begin}{\CEMCS@block{ alerted}}
-\setbeamertemplate{block alerted end}{\end{beamercolorbox}\vspace*{0.2ex}}
+\setbeamertemplate{block alerted end}{\CEMCS@finishblock}
 
-% 示例 block → block title example / block body example
+% 示例 block
 \setbeamertemplate{block example begin}{\CEMCS@block{ example}}
-\setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
+\setbeamertemplate{block example end}{\CEMCS@finishblock}
 
 \endinput
 %%
